@@ -1,0 +1,167 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Search | Filesure</title>
+  <meta name="description" content="Search Indian companies by name, former name, or CIN. Filter by state and status.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Filesure home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="#0F766E"/>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#0F766E" fill-opacity="0.35"/>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="#0F766E" fill-opacity="0.35"/>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="#14B8A6"/>
+          </svg>
+        </span>
+        <span class="brand-name">filesure</span>
+      </div>
+      <div class="header-tag">
+        <span class="header-tag-dot" aria-hidden="true"></span>
+        Company directory
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Company search</p>
+        <h1 class="hero-title">Find the right company,<br><span class="hero-title-muted">even when the name isn't.</span></h1>
+        <p class="hero-lead">Search 600 Indian companies by registered name, former name, or CIN. Spelling mistakes are okay.</p>
+
+        <div class="search-panel">
+          <div class="search-bar">
+            <label class="search-label" for="q">Search companies</label>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+              </span>
+              <input id="q" class="search-input" type="search" autocomplete="off" spellcheck="false"
+                placeholder="Try “Bluepeak Infra”, a former name, or a CIN…"
+                maxlength="120" aria-describedby="search-hint">
+              <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+              <button type="button" class="search-clear" id="clear-q" aria-label="Clear search" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </div>
+            <p class="search-hint" id="search-hint">Handles misspellings, old names, and partial CINs.</p>
+          </div>
+
+          <div class="filters" aria-label="Filters">
+            <div class="filter-group">
+              <label class="filter-label" for="state-filter">State</label>
+              <div class="select-wrap">
+                <select id="state-filter" class="filter-select">
+                  <option value="">All states</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="status-filter">Status</label>
+              <div class="select-wrap">
+                <select id="status-filter" class="filter-select">
+                  <option value="">All statuses</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-group filter-group-action">
+              <label class="filter-label filter-label-spacer" aria-hidden="true">Reset</label>
+              <button type="button" class="btn-ghost" id="reset-filters">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                  <path d="M3 4v5h5"/>
+                </svg>
+                <span>Reset filters</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="results-header">
+          <div class="results-header-left">
+            <h2 class="results-heading" id="results-heading">Companies</h2>
+            <p class="results-summary" id="results-summary" aria-live="polite">
+              <span class="summary-skeleton">Loading companies…</span>
+            </p>
+          </div>
+          <div class="results-header-right">
+            <label class="sort-label" for="sort-by">Sort by</label>
+            <div class="select-wrap select-wrap-sm">
+              <select id="sort-by" class="filter-select filter-select-sm">
+                <option value="relevance">Relevance</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="newest">Newest incorporated</option>
+                <option value="oldest">Oldest incorporated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters" aria-live="polite"></div>
+
+        <div id="results" class="results-list" aria-label="Company results">
+          <!-- Results rendered by app.js -->
+        </div>
+
+        <div class="results-footer" id="results-footer" hidden>
+          <button type="button" class="btn-secondary" id="load-more">Show more companies</button>
+          <p class="results-footer-note" id="results-footer-note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="#0F766E"/>
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="#0F766E" fill-opacity="0.35"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="#0F766E" fill-opacity="0.35"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="#14B8A6"/>
+            </svg>
+          </span>
+          <span class="footer-brand-name">filesure</span>
+        </div>
+        <p class="footer-note">A sample company directory built for the Filesure design exercise. Data is fictional.</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-meta"><span id="footer-count">600</span> companies · 10 states</p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript-banner">
+      <div class="container">
+        <strong>JavaScript is needed to search.</strong> Please enable JavaScript to use the company search.
+      </div>
+    </div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
